@@ -1,0 +1,32 @@
+name: CI Monitoring Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Show environment info
+        run: |
+          echo "Runner OS: $RUNNER_OS"
+          python --version
+          echo "Triggered by: ${{ github.actor }}"
+          echo "Commit: ${{ github.sha }}"
+
+      - name: Check syntax
+        run: python -m py_compile app.py
+
+      - name: Run application
+        run: python app.py
